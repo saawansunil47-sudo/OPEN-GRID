@@ -18,3 +18,7 @@ h1,h2,.brand{font-family:'Bauhaus 93 Local','Bauhaus 93','Arial Rounded MT Bold'
 @media(max-width:750px){#studioToolbar{height:94px;flex-wrap:wrap;align-content:center;gap:2px 4px;padding:5px 12px}#studioToolbar .track-name{width:100%;margin:0}#studioToolbar .track-name input{height:30px;padding:5px 8px}.tool-menu summary{font-size:11px;padding:8px}.tool-panel{position:fixed;top:154px;left:12px;right:12px;width:auto;max-height:calc(100dvh - 190px);border-radius:8px}.workspace{height:calc(100% - 180px)}#scene{inset:154px 0 26px 0}.trackcaption h2{font-size:28px}.stage-bottom{left:16px;right:16px;bottom:16px}.trackcaption .eyebrow{display:none}.stage-bottom .startcard{margin-top:12px}.stage-top{top:16px}.brand{font-size:20px}header{gap:12px}header nav{gap:4px}header nav button{font-size:10px;padding:8px}.brand small{display:none}}
 body.driving #scene{inset:0}
 @media(min-width:751px){#elevationMenu .tool-panel{left:auto;right:0}}
+
+/* User-supplied Liege, applied to all interface text. */
+@font-face{font-family:'Open Grid Liege';src:url('fonts/Liege%20-%20Personal%20Use.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
+html body,body button,body input,body select,body option,body textarea,body h1,body h2,body h3,body h4,body p,body span,body small,body strong,body b,body label,body output,body summary,body a,body kbd,body em,body .brand,body .speedo b,body .hudclock b,body #raceMessage,body #timer,body #toast{font-family:'Open Grid Liege',sans-serif!important;font-synthesis:none}

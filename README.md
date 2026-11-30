@@ -90,3 +90,6 @@ Validation includes integration checks for elevation geometry, dragging, save/lo
 
 ### Elevation geometry repair — build 2026.10.14-D
 Height interpolation is now bounded between adjacent point heights, avoiding spline dips below the ground. Track-aligned embankments replace coarse terrain triangles across the roadway. Kerbs, fence wires and barrier lengths follow grades, and cars pitch with the sampled road slope. Regression tests cover isolated peaks/valleys and exact control-point heights. Browser visual verification remains unavailable.
+
+### Liege typography — 2026-11-30
+User-supplied Liege Inline SS 1 now applies across HTML controls, headings, HUD and canvas labels. The original OTF is bundled unchanged. Source: liege (1).zip, file Liege - Personal Use.otf, Trequartista Studio. The supplied font is marked personal use; no broader font licence is implied.
