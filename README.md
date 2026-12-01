@@ -1,6 +1,6 @@
 # Open Grid
 
-An independent browser racing playground. Draw a circuit, choose any of 34 procedural vehicles, and drive. All included content is unlocked. No shop, paid currency, game exports, or payment integration.
+An independent browser racing playground. Draw a circuit, choose any of 34 vehicles, and drive. All included content is unlocked. No shop, paid currency, game exports, or payment integration.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ From this project directory, run `python -m http.server 8000 --directory dist`, 
 - Freehand and node-based track editing, undo, reverse, image tracing, generators and local circuit saves.
 - Adjustable road width, scale, elevation, banking, barriers, scenery, and tarmac/dirt/snow surfaces.
 - Six environments and seven original preset circuits.
-- 34 unlocked procedural vehicles with different dimensions, acceleration, maximum speed and grip.
+- 34 unlocked vehicles with different dimensions, acceleration, maximum speed and grip.
 - Arcade 3D driving, AI opponents, free practice, multi-lap races, open rally stages and drag sprints.
 - Chase, bonnet and overhead cameras; keyboard, touch and standard-mapped gamepad input.
 - Ordered checkpoints, sector and lap timing, local personal bests, replay ghosts and local statistics.
@@ -29,7 +29,7 @@ WASD/arrows: drive. Space: handbrake. R: recover (invalidates lap). C: camera. M
 
 ## Current boundaries
 
-This is a first playable build, not feature-for-feature parity with another game. Vehicles use original primitive-based models and simplified arcade handling, not licensed models or a simulation-grade vehicle system. AI follows the centreline with preset offsets. Elevation and banking are global editor controls; there is no per-corner run-off editor, manual scenery placement, pit-lane editing or bridge/intersection handling. The circuit library contains original layouts, not surveyed real-world circuits. There is no cloud account sync, community track catalogue, global leaderboard, rewards progression, or multiplayer. The existing Sites deployment is private. Firebase Hosting deployment, if enabled, is publicly accessible by URL unless separately protected.
+This is a first playable build, not feature-for-feature parity with another game. Vehicles use original primitive-based models and simplified arcade handling, not licensed models or a simulation-grade vehicle system. AI follows the centreline with preset offsets. Elevation is editable per layout point; banking is global; there is no per-corner run-off editor, manual scenery placement, pit-lane editing or bridge/intersection handling. The circuit library contains original layouts, not surveyed real-world circuits. There is no cloud account sync, community track catalogue, global leaderboard, rewards progression, or multiplayer. The existing Sites deployment is private. Firebase Hosting deployment, if enabled, is publicly accessible by URL unless separately protected.
 
 Data is stored in browser localStorage. Clearing browser data removes tracks, personal bests and stats. Graphical behaviour still needs real-device testing.
 
@@ -93,3 +93,15 @@ Height interpolation is now bounded between adjacent point heights, avoiding spl
 
 ### Liege typography — 2026-11-30
 User-supplied Liege Inline SS 1 now applies across HTML controls, headings, HUD and canvas labels. The original OTF is bundled unchanged. Source: liege (1).zip, file Liege - Personal Use.otf, Trequartista Studio. The supplied font is marked personal use; no broader font licence is implied.
+
+## Blender rally car
+
+Garage → **Lancia Delta Integrale 57** uses an original stylised Blender model inspired by the supplied white number 57 rally photograph: Martini-style stripes, Michelin lettering, auxiliary lamps, white wheels and mudflaps. Its fixed livery is preserved when changing the paint control. Other cars keep their procedural models.
+
+- Editable source: `model-source/lancia-delta-57.blend`.
+- Rebuild: `blender -b -t 4 --python model-source/build_delta.py` (Blender 4.3).
+- Browser asset: `dist/models/lancia-delta-57.glb`, about 0.91 MB and 17,182 triangles.
+- Wheels have separate pivots for steering and rolling; cloned models own their disposable resources.
+- `node --test tests/*.test.mjs` verifies gameplay logic and actual GLB loading, scale, geometry, pivots, cloning and animation. `node tests/smoke.mjs` checks application integration with a renderer stub.
+
+The model is a stylised interpretation, not a scan or an exact replica. Blender rendering was checked; interactive browser driving remains unverified because the available browser could not initialize WebGL. No new engine recording is included in this update.

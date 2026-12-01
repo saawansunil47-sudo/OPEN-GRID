@@ -22,3 +22,5 @@ body.driving #scene{inset:0}
 /* User-supplied Liege, applied to all interface text. */
 @font-face{font-family:'Open Grid Liege';src:url('fonts/Liege%20-%20Personal%20Use.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
 html body,body button,body input,body select,body option,body textarea,body h1,body h2,body h3,body h4,body p,body span,body small,body strong,body b,body label,body output,body summary,body a,body kbd,body em,body .brand,body .speedo b,body .hudclock b,body #raceMessage,body #timer,body #toast{font-family:'Open Grid Liege',sans-serif!important;font-synthesis:none}
+
+.delta-thumb{display:block;width:100%;aspect-ratio:220/95;object-fit:cover;border-radius:6px}
